@@ -61,6 +61,7 @@ describe('toolbar', () => {
 			addComment: () => patches.push({ font: 'ADD' }),
 			copyForLLM: () => patches.push({ font: 'COPY' }),
 			copyOptions: () => undefined,
+			exportToGoogleDocs: () => undefined,
 			toggleResolved: () => (resolved = !resolved),
 			showResolved: () => resolved,
 			openSidebar: () => undefined,

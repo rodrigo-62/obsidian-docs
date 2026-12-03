@@ -10,6 +10,7 @@ export interface ToolbarActions {
 	addComment(): void;
 	copyForLLM(): void;
 	copyOptions(): void;
+	exportToGoogleDocs(): void;
 	toggleResolved(): void;
 	commentFontSize(): number;
 	setCommentFontSize(px: number): void;
@@ -135,6 +136,7 @@ export class DocToolbar {
 			window.setTimeout(() => this.render(), 50);
 		});
 		this.button(g5, 'messages-square', 'Comments sidebar').addEventListener('click', () => actions.openSidebar());
+		this.button(g5, 'file-output', 'Export to Google Docs').addEventListener('click', () => actions.exportToGoogleDocs());
 		// "Copy" here: the toolbar has no plain copy, so it can't be confused with Ctrl+C.
 		const copy = this.el.createEl('button', { cls: 'folio-tb-copy mod-cta', attr: { 'aria-label': 'Copy for LLM: the note with its comments spelled out for an AI agent (Ctrl+Alt+C). Right-click for options.' } });
 		setIcon(copy.createSpan(), 'clipboard-copy');

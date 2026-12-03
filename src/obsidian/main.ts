@@ -2,6 +2,7 @@ import { MarkdownView, Menu, Notice, Plugin, TFile, TFolder, editorInfoField, no
 import { EditorView } from '@codemirror/view';
 import { DEFAULT_SETTINGS, FolioSettingTab, type FolioSettings } from './settings';
 import { CopyOptionsModal, copyForLLM, selectionOffsets } from './exportCommand';
+import { exportToGoogleDocs } from './googleDocs';
 import { commentExtensions, editorViewOf, folioField } from './cm';
 import { defaults as cmDefaults, setActive, setShowResolved } from './cm/state';
 import { cancelDraft, createComment, ops, repairMarkers, revealThread, startDraft } from './commentOps';
@@ -252,6 +253,7 @@ export default class FolioPlugin extends Plugin {
 				addComment: () => this.addComment(view),
 				copyForLLM: () => void copyForLLM(this, view),
 				copyOptions: () => new CopyOptionsModal(this, view).open(),
+				exportToGoogleDocs: () => exportToGoogleDocs(this, view),
 				toggleResolved: () => void this.toggleShowResolved(),
 				commentFontSize: () => this.settings.commentFontSize,
 				setCommentFontSize: (px) => {
@@ -445,6 +447,11 @@ export default class FolioPlugin extends Plugin {
 			id: 'copy-for-llm-text-only',
 			name: 'Copy text only for LLM (no comments)',
 			checkCallback: withView((v) => void copyForLLM(this, v, { mode: 'text' })),
+		});
+		this.addCommand({
+			id: 'export-to-google-docs',
+			name: 'Export to Google Docs…',
+			checkCallback: withView((v) => exportToGoogleDocs(this, v)),
 		});
 	}
 
@@ -660,6 +667,13 @@ export default class FolioPlugin extends Plugin {
 					.onClick(() => void copyForLLM(this, view, { selectionOnly: true })),
 			);
 		}
+		menu.addItem((item) =>
+			item
+				.setTitle('Export to Google Docs…')
+				.setIcon('file-output')
+				.setSection('folio')
+				.onClick(() => exportToGoogleDocs(this, view)),
+		);
 	}
 
 	// --- Header buttons -----------------------------------------------------

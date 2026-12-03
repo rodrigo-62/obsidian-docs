@@ -46,6 +46,10 @@ A "Google Docs mode" for [Obsidian](https://obsidian.md): **margin comments** wi
 </comments>
 ```
 
+**Export to Google Docs**
+- Saves the note as a Word file (`.docx`) to upload to Google Drive, where it opens in Google Docs. Comments become real comments, and footnotes, images, tables and embedded notes are included.
+- Leave the comments out when the document is for other people, or include resolved ones too.
+
 **Writing helpers:** *Insert footnote* (or jump between a footnote and its reference), *Go to next/previous heading*, *Go to next/previous comment*.
 
 ![Paper dark theme, thread in tree view](docs/images/tree-view.png)
@@ -74,7 +78,7 @@ Without the plugin (for example on mobile), the comment markers and the block ar
 
 ## Privacy
 
-Docs makes **no network requests** and collects no data. It reads and writes only the note you are working on (its comments and its `docs*` properties) and its own settings. *Copy for LLM* reads the notes you embed in the current note and writes to the clipboard only when you ask it to.
+Docs makes **no network requests** and collects no data. It reads and writes only the note you are working on (its comments and its `docs*` properties) and its own settings. *Copy for LLM* reads the notes you embed in the current note and writes to the clipboard only when you ask it to. *Export to Google Docs* reads the embedded notes and images and saves a file where you choose; uploading it is up to you.
 
 ## Compatibility
 

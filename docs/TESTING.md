@@ -178,3 +178,10 @@ Make the Obsidian window wide (≥ 1100 px editor pane). Open *Essays/Sample ess
 - [ ] New comment: the box has a "⚑ Normal" chip; choose **Critical**, save. The card shows a red "Critical" badge and a red left edge. Right-click a comment → "High priority": an orange badge and edge. "Normal priority" removes them (and the `priority` field from the note).
 - [ ] An older note without priorities looks and works as before.
 - [ ] Right-click a comment three times in different places: only one menu is open.
+
+## Export to Google Docs (F10)
+
+- [ ] Sample essay: run **Docs: Export to Google Docs…** (also in the toolbar and the editor's right-click menu), export, and save. Upload the file to Google Drive and open it. Headings, list, quote and footnotes look right, and the comments are on the right text.
+- [ ] In Google Docs, check whether replies are grouped under their comment ("Light and Distance" has four comments).
+- [ ] Export again with *Include comments* off: the document has no comments.
+- [ ] "Footnotes and embeds": the diagram and the embedded note are in the document.
